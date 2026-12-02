@@ -98,6 +98,9 @@ _HEARTBEAT_FIELDS = (
     "feat_touch",
     "feat_mcp",
     "feat_quiet_hours",
+    "feat_native_on",
+    "feat_native",
+    "feat_native_custom",
     "ota_offered",
     "ota_applied",
     "ota_failed",
@@ -132,6 +135,9 @@ heartbeats = Table(
     Column("feat_touch", Boolean),  # a touch-capable device in use
     Column("feat_mcp", Boolean),  # MCP experiment on
     Column("feat_quiet_hours", Boolean),  # quiet hours configured on a device
+    Column("feat_native_on", Boolean),  # native screens switched on (app 0.516)
+    Column("feat_native", Boolean),  # a device draws a native screen
+    Column("feat_native_custom", Boolean),  # ...and its page is free-drawn, not the grid
     Column("ota_offered", String),  # bucketed devices offered a firmware release
     Column("ota_applied", String),  # bucketed devices already on it
     Column("ota_failed", String),  # bucketed devices whose last OTA report failed
@@ -189,6 +195,9 @@ _ADDED_COLUMNS: dict[str, dict[str, str]] = {
         "feat_touch": "BOOLEAN",
         "feat_mcp": "BOOLEAN",
         "feat_quiet_hours": "BOOLEAN",
+        "feat_native_on": "BOOLEAN",
+        "feat_native": "BOOLEAN",
+        "feat_native_custom": "BOOLEAN",
         "ota_offered": "VARCHAR",
         "ota_applied": "VARCHAR",
         "ota_failed": "VARCHAR",
@@ -366,6 +375,9 @@ def record_heartbeat(
         "feat_touch": features.get("touch"),
         "feat_mcp": features.get("mcp"),
         "feat_quiet_hours": features.get("quiet_hours"),
+        "feat_native_on": features.get("native_on"),
+        "feat_native": features.get("native"),
+        "feat_native_custom": features.get("native_custom"),
         "ota_offered": ota.get("offered"),
         "ota_applied": ota.get("applied"),
         "ota_failed": ota.get("failed"),

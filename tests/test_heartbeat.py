@@ -288,7 +288,14 @@ def test_post_heartbeat_kinds_objects_land_with_panel_facts(client, seeded_setti
             ],
             "age": "8-30",
             "lineups": "2-3",
-            "features": {"relay": True, "touch": False, "mcp": 0, "quiet_hours": None},
+            "features": {
+                "relay": True,
+                "touch": False,
+                "mcp": 0,
+                "quiet_hours": None,
+                "native_on": True,
+                "native": True,
+            },
             "ota": {"offered": "2-3", "applied": "1", "failed": "0"},
         },
     )
@@ -302,6 +309,9 @@ def test_post_heartbeat_kinds_objects_land_with_panel_facts(client, seeded_setti
     assert bool(hb[0]["feat_touch"]) is False
     assert bool(hb[0]["feat_mcp"]) is False
     assert hb[0]["feat_quiet_hours"] is None
+    assert bool(hb[0]["feat_native_on"]) is True
+    assert bool(hb[0]["feat_native"]) is True
+    assert hb[0]["feat_native_custom"] is None  # not sent: an older app, not a "no"
     assert (hb[0]["ota_offered"], hb[0]["ota_applied"], hb[0]["ota_failed"]) == ("2-3", "1", "0")
     kinds = {r["kind"]: r for r in _rows(seeded_settings.stats_db_path, "heartbeat_kinds")}
     assert set(kinds) == {"esp32_client", "pi_bin_client"}

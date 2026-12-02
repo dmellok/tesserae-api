@@ -36,7 +36,7 @@ _AGE_BUCKETS = {"0", "1-7", "8-30", "31-90", "90+"}
 _SLEEP_BUCKETS = {"<5m", "5-15m", "15-60m", "1-6h", "6h+", "always_on"}
 _GAMUT_RE = re.compile(r"^[a-z0-9_]{1,24}$")
 _RES_RE = re.compile(r"^\d{2,5}x\d{2,5}$")
-_FEATURES = ("relay", "touch", "mcp", "quiet_hours")
+_FEATURES = ("relay", "touch", "mcp", "quiet_hours", "native_on", "native", "native_custom")
 # Which admin design the install runs (the Paper redesign is opt-in on self-hosted).
 _UI = {"classic", "paper"}
 _OTA = ("offered", "applied", "failed")
