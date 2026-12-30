@@ -188,6 +188,8 @@ excluded from the distinct count). `?widget=<id>` returns `{ "widget": "<id>", "
 
 ### `POST /heartbeat`
 
+The optional feature flags for Tess, dashboard and control panel libraries, native faces, query previews and lineups use the fixed list in `stats/collector.py`. Each flag is a nullable boolean. Older clients leave it unknown. The endpoint discards unlisted keys and stores no prompts, tool arguments, widget options or places.
+
 Called about once a day by an app backend (server-to-server) to report an install's presence and
 environment. JSON body (all fields optional):
 

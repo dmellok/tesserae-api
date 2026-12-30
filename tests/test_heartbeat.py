@@ -294,6 +294,11 @@ def test_post_heartbeat_kinds_objects_land_with_panel_facts(client, seeded_setti
                 "mcp": 0,
                 "quiet_hours": None,
                 "native_on": True,
+                "tess": True,
+                "native_face": False,
+                "query_preview": "false",
+                "tess_tools": True,
+                "secret": "never",
                 "native": True,
             },
             "ota": {"offered": "2-3", "applied": "1", "failed": "0"},
@@ -311,6 +316,10 @@ def test_post_heartbeat_kinds_objects_land_with_panel_facts(client, seeded_setti
     assert hb[0]["feat_quiet_hours"] is None
     assert bool(hb[0]["feat_native_on"]) is True
     assert bool(hb[0]["feat_native"]) is True
+    assert hb[0]["feat_tess"] == 1 and hb[0]["feat_tess_tools"] == 1
+    assert hb[0]["feat_native_face"] == 0
+    assert hb[0]["feat_query_preview"] is None and hb[0]["feat_tess_canvas"] is None
+    assert "feat_secret" not in hb[0]
     assert hb[0]["feat_native_custom"] is None  # not sent: an older app, not a "no"
     assert (hb[0]["ota_offered"], hb[0]["ota_applied"], hb[0]["ota_failed"]) == ("2-3", "1", "0")
     kinds = {r["kind"]: r for r in _rows(seeded_settings.stats_db_path, "heartbeat_kinds")}
