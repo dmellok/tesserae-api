@@ -79,6 +79,28 @@ widget_installs = Table(
 )
 
 # Descriptive columns of a heartbeat (everything except the (day, install) key).
+FEATURE_NAMES = (
+    "agent_page",
+    "grid_editor",
+    "canvas_editor",
+    "native_editor",
+    "lineup_editor",
+    "tess",
+    "tess_tools",
+    "tess_local",
+    "tess_canvas",
+    "dashboard_library",
+    "control_panels",
+    "native_face",
+    "native_face_saved",
+    "query_preview",
+    "lineup_priority",
+    "lineup_hold",
+    "smart_sync",
+    "canvas",
+)
+FEATURE_COLUMNS = tuple("feat_" + key for key in FEATURE_NAMES)
+
 _HEARTBEAT_FIELDS = (
     "version",
     "channel",
@@ -101,6 +123,7 @@ _HEARTBEAT_FIELDS = (
     "feat_native_on",
     "feat_native",
     "feat_native_custom",
+    *FEATURE_COLUMNS,
     "ota_offered",
     "ota_applied",
     "ota_failed",
@@ -137,6 +160,7 @@ heartbeats = Table(
     Column("feat_quiet_hours", Boolean),  # quiet hours configured on a device
     Column("feat_native_on", Boolean),  # native screens switched on (app 0.516)
     Column("feat_native", Boolean),  # a device draws a native screen
+    *(Column(key, Boolean) for key in FEATURE_COLUMNS),
     Column("feat_native_custom", Boolean),  # ...and its page is free-drawn, not the grid
     Column("ota_offered", String),  # bucketed devices offered a firmware release
     Column("ota_applied", String),  # bucketed devices already on it
@@ -198,6 +222,7 @@ _ADDED_COLUMNS: dict[str, dict[str, str]] = {
         "feat_native_on": "BOOLEAN",
         "feat_native": "BOOLEAN",
         "feat_native_custom": "BOOLEAN",
+        **dict.fromkeys(FEATURE_COLUMNS, "BOOLEAN"),
         "ota_offered": "VARCHAR",
         "ota_applied": "VARCHAR",
         "ota_failed": "VARCHAR",
@@ -378,6 +403,7 @@ def record_heartbeat(
         "feat_native_on": features.get("native_on"),
         "feat_native": features.get("native"),
         "feat_native_custom": features.get("native_custom"),
+        **{"feat_" + name: features.get(name) for name in FEATURE_NAMES},
         "ota_offered": ota.get("offered"),
         "ota_applied": ota.get("applied"),
         "ota_failed": ota.get("failed"),

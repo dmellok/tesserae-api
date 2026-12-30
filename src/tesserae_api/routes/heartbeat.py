@@ -36,7 +36,16 @@ _AGE_BUCKETS = {"0", "1-7", "8-30", "31-90", "90+"}
 _SLEEP_BUCKETS = {"<5m", "5-15m", "15-60m", "1-6h", "6h+", "always_on"}
 _GAMUT_RE = re.compile(r"^[a-z0-9_]{1,24}$")
 _RES_RE = re.compile(r"^\d{2,5}x\d{2,5}$")
-_FEATURES = ("relay", "touch", "mcp", "quiet_hours", "native_on", "native", "native_custom")
+_FEATURES = (
+    "relay",
+    "touch",
+    "mcp",
+    "quiet_hours",
+    "native_on",
+    "native",
+    "native_custom",
+    *collector.FEATURE_NAMES,
+)
 # Which admin design the install runs (the Paper redesign is opt-in on self-hosted).
 _UI = {"classic", "paper"}
 _OTA = ("offered", "applied", "failed")
@@ -114,9 +123,11 @@ def _features(value: Any) -> dict[str, bool | None]:
     """Coerce the feature booleans; absent object or key stays None."""
     if not isinstance(value, dict):
         return {}
-    return {
-        name: (None if value.get(name) is None else bool(value.get(name))) for name in _FEATURES
-    }
+    flags: dict[str, bool | None] = {}
+    for name in _FEATURES:
+        flag = value.get(name)
+        flags[name] = bool(flag) if type(flag) in (bool, int) and flag in (0, 1) else None
+    return flags
 
 
 def _ota(value: Any) -> dict[str, str | None]:
